@@ -33,6 +33,14 @@ const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
   london: { lat: 51.5074, lng: -0.1278 },
   toronto: { lat: 43.6532, lng: -79.3832 },
   remote: { lat: 39.8283, lng: -98.5795 }, // continental US centroid
+  "bay area": { lat: 37.7749, lng: -122.4194 },
+  "silicon valley": { lat: 37.3875, lng: -122.0575 },
+  california: { lat: 37.3382, lng: -121.8863 },
+  "united states": { lat: 39.8283, lng: -98.5795 },
+  usa: { lat: 39.8283, lng: -98.5795 },
+  washington: { lat: 47.6062, lng: -122.3321 },
+  texas: { lat: 30.2672, lng: -97.7431 },
+  "new york state": { lat: 40.7128, lng: -74.006 },
 };
 
 export function geocodeJobLocation(

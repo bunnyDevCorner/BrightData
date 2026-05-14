@@ -69,15 +69,38 @@ export function buildBlocks(input: BuildBlocksInput): RenderBlock[] {
     body: summary,
   };
 
+  const hasMap = mappable.length > 0;
+
   switch (parsedQuery.intent) {
     case "skill_trends":
-      return [skillChartBlock, jobListBlock, insightBlock];
+      return [
+        ...(hasMap ? [mapBlock] : []),
+        skillChartBlock,
+        jobListBlock,
+        insightBlock,
+      ];
     case "company_momentum":
-      return [companyRankingBlock, locationHeatmapBlock, jobListBlock, insightBlock];
+      return [
+        ...(hasMap ? [mapBlock] : []),
+        companyRankingBlock,
+        locationHeatmapBlock,
+        jobListBlock,
+        insightBlock,
+      ];
     case "location_heatmap":
-      return [mapBlock, locationHeatmapBlock, jobListBlock, insightBlock];
+      return [
+        ...(hasMap ? [mapBlock] : []),
+        locationHeatmapBlock,
+        jobListBlock,
+        insightBlock,
+      ];
     case "find_jobs":
     default:
-      return [mapBlock, jobListBlock, skillChartBlock, insightBlock];
+      return [
+        ...(hasMap ? [mapBlock] : []),
+        jobListBlock,
+        skillChartBlock,
+        insightBlock,
+      ];
   }
 }

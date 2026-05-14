@@ -68,6 +68,8 @@ export default function Home() {
   );
   const skillBlock = response?.blocks.find((b) => b.type === "skill_chart");
   const insightBlock = response?.blocks.find((b) => b.type === "insight");
+  const companyBlock = response?.blocks.find((b) => b.type === "company_ranking");
+  const locationBlock = response?.blocks.find((b) => b.type === "location_heatmap");
 
   return (
     <main className="min-h-screen bg-gray-950 text-white">
@@ -190,6 +192,55 @@ export default function Home() {
                     {skillBlock.title}
                   </div>
                   <SkillChart skills={skillBlock.items} />
+                </div>
+              )}
+
+              {companyBlock && companyBlock.type === "company_ranking" && (
+                <div className="rounded-2xl border border-gray-800 bg-gray-900/50 p-4">
+                  <div className="mb-3 text-xs uppercase tracking-wide text-gray-400">
+                    {companyBlock.title}
+                  </div>
+                  <div className="space-y-2">
+                    {companyBlock.items.slice(0, 8).map((c) => (
+                      <div
+                        key={c.company}
+                        className="flex items-center justify-between rounded-lg bg-gray-900 px-3 py-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-medium text-white">
+                            {c.company}
+                          </div>
+                          <div className="truncate text-xs text-gray-500">
+                            {c.commonRoles.slice(0, 2).join(" · ")}
+                          </div>
+                        </div>
+                        <span className="ml-2 rounded-full bg-emerald-900/40 px-2 py-0.5 text-xs text-emerald-300">
+                          {c.count}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {locationBlock && locationBlock.type === "location_heatmap" && (
+                <div className="rounded-2xl border border-gray-800 bg-gray-900/50 p-4">
+                  <div className="mb-3 text-xs uppercase tracking-wide text-gray-400">
+                    {locationBlock.title}
+                  </div>
+                  <div className="space-y-2">
+                    {locationBlock.items.slice(0, 8).map((l) => (
+                      <div
+                        key={l.location}
+                        className="flex items-center justify-between text-sm"
+                      >
+                        <span className="truncate text-gray-200">{l.location}</span>
+                        <span className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-300">
+                          {l.count}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
